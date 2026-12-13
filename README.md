@@ -1,3 +1,7 @@
+# MEDLOG deployment
+
+The website root is htdocs. Upload its contents, keeping the html, js, css and assets directories intact. Preserve the live config.php. Never publish database credentials or backups. For local testing copy config.example.php to htdocs/config.php and leave the host empty. For a new hosted installation configure the MySQL connection privately.
+
 # MEDLOG Web
 
 ## Run on this Windows laptop

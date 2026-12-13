@@ -34,7 +34,7 @@ if (!$user) {
             <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
             <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
                 <a href="Post-sign-in.php" aria-current="page">Dashboard</a>
-                <a href="My%20Meds.html">My Meds</a>
+                <a href="My%20Meds.html?v=2">My Meds</a>
                 <a href="zcalendar.html">Calendar</a>
                 <a class="button button-small button-outline" href="../account.php?view=profile">Patient profile</a>
             </nav>
@@ -71,7 +71,7 @@ if (!$user) {
                 <section class="panel" aria-labelledby="schedule-heading">
                     <div class="panel-heading">
                         <h2 id="schedule-heading">Medications</h2>
-                        <a class="text-link" href="My%20Meds.html">Open My Meds <span aria-hidden="true">&rarr;</span></a>
+                        <a class="text-link" href="My%20Meds.html?v=2">Open My Meds <span aria-hidden="true">&rarr;</span></a>
                     </div>
                     <div class="dashboard-empty" data-med-empty>
                         <span class="feature-icon icon-medicine" aria-hidden="true"></span>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <title>MEDLOG - My Meds</title>
+  <link rel="stylesheet" href="../css/medlog.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<script src="../js/stock-math.js"></script>
+<script src="../js/medlog-ui.js" defer></script>
+<style>
+#daysContainer {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(2px,.6vw,8px);margin-top:1rem}
+#daysContainer button{min-width:0;padding-inline:0}
+#scheduleList {margin-top:1rem;overflow-wrap:anywhere}
+.med-card {padding:1rem;border:1px solid var(--line);border-radius:.7rem;margin-top:.5rem}
+#treatmentList {font:inherit;color:var(--accent-deep);background:white;padding:.45rem;border:1px solid var(--line);border-radius:.5rem}
+</style>
+</head>
+<body class="site-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+        <div class="site-container site-header-inner">
+            <a class="brand" href="Post-sign-in.php">
+                <!-- LOGO: Update assets/medlog-logo.jpg to replace the wordmark. -->
+                <span class="brand-logo"><img src="../assets/medlog-logo.jpg" width="1920" height="1080" alt="MEDLOG dashboard"></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
+            <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="Post-sign-in.php">Dashboard</a>
+                <a href="My%20Meds.html?v=2" aria-current="page">My Meds</a>
+                <a href="zcalendar.html">Calendar</a>
+                <a class="button button-small button-outline" href="../account.php?view=profile">Patient profile</a>
+            </nav>
+        </div>
+    </header>
+<main id="main-content" class="site-container dashboard">
+<section class="dashboard-intro">
+<div><a class="text-link" href="Post-sign-in.php">← Back to dashboard</a><h1>My Meds</h1></div>
+<a class="button" href="Add-Medication.html">+ Add medication</a>
+</section>
+<div class="dashboard-stack" style="margin-top:1rem">
+<section class="panel"><div class="panel-heading"><div><h2>Week overview</h2><p id="todayText" aria-live="polite"></p></div><a class="text-link" href="zcalendar.html">Open calendar →</a></div>
+<div id="daysContainer"></div></section>
+<section class="panel"><div class="panel-heading"><h2>Medications</h2>
+<label>List <select id="treatmentList"><option>Active</option><option>Archived</option></select></label></div>
+<div id="scheduleList" aria-live="polite"></div></section>
+</div></main>
+<script>
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                        'July', 'August', 'September', 'October', 'November', 'December'];
+
+    const today = new Date();
+    let selectedDate = new Date(today);
+    let weekOffset = 0;
+
+    function renderCalendar() {
+      const container = document.getElementById('daysContainer');
+      const todayText = document.getElementById('todayText');
+
+      const startOfWeek = new Date(today);
+      startOfWeek.setDate(today.getDate() - today.getDay() + (weekOffset * 7));
+
+      let html = `<button class="icon-button" aria-label="Previous week" onclick="changeWeek(-1)">&#10094;</button>`;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        const isSelected = d.toDateString() === selectedDate.toDateString();
+
+        html += `
+          <button class="week-day" aria-pressed="${isSelected}" onclick="selectDay('${d.toISOString()}')">
+            <span>${dayNames[d.getDay()]}</span>
+            <span>${d.getDate()}</span>
+          </button>
+        `;
+      }
+
+      html += `<button class="icon-button" aria-label="Next week" onclick="changeWeek(1)">&#10095;</button>`;
+      container.innerHTML = html;
+
+      const prefix = selectedDate.toDateString() === today.toDateString() ? 'Today, ' : '';
+      todayText.textContent = `${prefix}${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}`;
+    }
+
+    function selectDay(isoString) {
+      selectedDate = new Date(isoString);
+      renderCalendar();
+    }
+
+    function changeWeek(dir) {
+      weekOffset += dir;
+      renderCalendar();
+    }
+
+    renderCalendar();
+  </script>
+
+  <script src="../js/dose-data.js"></script>
+  <script src="../js/treatments.js"></script>
+  <script src="../js/Daily-Checklist.js" defer></script>
+</body>
+</html>

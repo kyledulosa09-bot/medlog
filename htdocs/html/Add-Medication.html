@@ -3,7 +3,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
-  <title>MEDLOG - Medicine Form</title>
+  <title>MEDLOG - Add Medicine</title>
   <link href="https://fonts.cdnfonts.com/css/tt-firs-neue-trl" rel="stylesheet">
   <script src="../js/add-med.js" defer></script>
   <script src="../js/medlog-ui.js" defer></script>
@@ -69,6 +69,7 @@
       font-weight: 600;
       padding: 6px 16px;
       border-radius: 20px;
+      background: none;
     }
 
     .main-wrapper {
@@ -135,68 +136,30 @@
       height: 38px;
       border: 3px solid #9b8cb8;
       border-radius: 25px;
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       font-weight: 700;
       color: white;
-      overflow: hidden;
-      padding: 3px;
     }
 
-    .progress-fill {
-      position: absolute;
-      left: 3px;
-      top: 3px;
-      bottom: 3px;
-      width: 24%;
-      background-color: #b19cd9;
-      border-radius: 20px;
-    }
-
-    .progress-text {
-      position: relative;
-      z-index: 1;
-    }
-
-    .choices-card {
-      background-color: #f4f1fa;
+    .med-input {
       width: 92%;
+      display: block;
       margin: 0 auto;
-      padding: 28px 36px;
-      border-radius: 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px 24px;
-    }
-
-    .choice-btn {
+      padding: 18px 28px;
+      border-radius: 18px;
+      border: none;
       background-color: #f4f1fa;
       color: #2e0e71;
-      border: 3px solid #9b8cb8;
-      border-radius: 18px;
-      padding: 12px 16px;
-      font-size: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.15s;
+      font-size: 22px;
+      outline: none;
     }
 
-    .choice-btn:hover {
-      border-color: #2e0e71;
-    }
-
-    .choice-btn.selected {
-      background-color: #2e0e71;
-      color: white;
-      border-color: #9b8cb8;
-    }
-
-    .choice-btn.center-item {
-      grid-column: 2;
+    .med-input::placeholder {
+      color: #2e0e71;
+      opacity: 0.9;
     }
 
     .next-btn {
@@ -232,55 +195,36 @@
 
   <header>
     <div class="logo">
-      <img src="medlog-logo.png" alt="MEDLOG">
+      <img src="Medlog-Logo.png" alt="MEDLOG">
     </div>
     <nav>
-      <a href="Post-sign-in.html">HOME</a>
-      <a href="Post-sign-in.html#About">ABOUT</a>
-      <a href="#">USER GUIDE</a>
-      <a href="zAccount.html">ACCOUNT</a>
+      <a href="Post-sign-in.php">HOME</a>
+      <a href="#">ABOUT</a>
+      <a href="../index.html#userManual">USER GUIDE</a>
+      <a href="../account.php?view=profile">ACCOUNT</a>
     </nav>
   </header>
 
   <div class="main-wrapper">
-    <a href="Add-Medication.html" class="back-circle-btn" title="Go Back">&#8592;</a>
+    <a href="Post-sign-in.php" class="back-circle-btn" title="Go Back">&#8592;</a>
 
     <div class="right-column">
       <section class="form-box">
         <div class="form-header">
-          <h2>What form is the medicine?</h2>
-          <div class="progress-bar">
-            <div class="progress-fill"></div>
-            <span class="progress-text">20%</span>
-          </div>
+          <h2>What Medicine would you like to add?</h2>
+          <div class="progress-bar">0%</div>
         </div>
 
-        <div class="choices-card">
-          <button type="button" class="choice-btn selected" onclick="selectChoice(this)">Pill</button>
-          <button type="button" class="choice-btn" onclick="selectChoice(this)">Solution (liquid)</button>
-          <button type="button" class="choice-btn" onclick="selectChoice(this)">Inhaler</button>
-
-          <button type="button" class="choice-btn" onclick="selectChoice(this)">Injection</button>
-          <button type="button" class="choice-btn" onclick="selectChoice(this)">Drops</button>
-          <button type="button" class="choice-btn" onclick="selectChoice(this)">Powder</button>
-
-          <button type="button" class="choice-btn center-item" onclick="selectChoice(this)">Other</button>
-        </div>
+        <input type="text" class="med-input" placeholder="Type here (Medicine Name)">
       </section>
 
-      <a href="step-3.html" class="next-btn">
+      <a href="step-2.html" class="next-btn">
         <span>NEXT</span>
         <span class="next-arrow">&#8594;</span>
       </a>
     </div>
   </div>
 
-  <script>
-    function selectChoice(clickedBtn) {
-      document.querySelectorAll('.choice-btn').forEach(btn => btn.classList.remove('selected'));
-      clickedBtn.classList.add('selected');
-    }
-  </script>
   <script src="../js/Add-Medication.js" defer></script>
 
 </body>

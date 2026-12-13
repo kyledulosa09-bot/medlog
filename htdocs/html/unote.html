@@ -3,7 +3,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
-  <title>MEDLOG - Add Medicine</title>
+  <title>MEDLOG - Other Instructions</title>
   <link href="https://fonts.cdnfonts.com/css/tt-firs-neue-trl" rel="stylesheet">
   <script src="../js/add-med.js" defer></script>
   <script src="../js/medlog-ui.js" defer></script>
@@ -129,29 +129,30 @@
       font-weight: 600;
     }
 
+    /* 100% Full Progress Bar */
     .progress-bar {
       width: 340px;
       max-width: 45%;
       height: 38px;
-      border: 3px solid #9b8cb8;
+      border: 3px solid #9652e0;
       border-radius: 25px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       font-weight: 700;
       color: white;
-      position: relative;
       overflow: hidden;
     }
 
     .progress-fill {
       position: absolute;
       left: 3px;
+      right: 3px;
       top: 3px;
       bottom: 3px;
-      width: 60%;
-      background-color: #d6a4eb;
+      background-color: #6a1fd6;
       border-radius: 20px;
     }
 
@@ -160,49 +161,28 @@
       z-index: 1;
     }
 
-    .choices-card {
-      background-color: #f4f1fa;
+    .notes-textarea {
+      display: block;
       width: 92%;
+      height: 220px;
       margin: 0 auto;
-      padding: 32px 36px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .choice-row {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .choice-btn {
-      width: 240px;
       background-color: #f4f1fa;
       color: #2e0e71;
-      border: 3px solid #9b8cb8;
-      border-radius: 18px;
-      padding: 13px 18px;
-      font-size: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.15s;
+      border: none;
+      border-radius: 20px;
+      padding: 22px 28px;
+      font-size: 22px;
+      font-weight: 500;
+      resize: none;
+      outline: none;
     }
 
-    .choice-btn:hover {
-      border-color: #2e0e71;
+    .notes-textarea::placeholder {
+      color: #3c2673;
+      opacity: 0.85;
     }
 
-    .choice-btn.selected {
-      background-color: #2e0e71;
-      color: white;
-      border-color: #9b8cb8;
-    }
-
-    .next-btn {
+    .set-btn {
       width: 520px;
       max-width: 85%;
       margin-top: 18px;
@@ -220,7 +200,7 @@
       justify-content: center;
     }
 
-    .next-btn:hover {
+    .set-btn:hover {
       background-color: #3f1696;
     }
 
@@ -235,56 +215,47 @@
 
   <header>
     <div class="logo">
-      <img src="medlog-logo.png" alt="MEDLOG">
+      <img src="Medlog-Logo.png" alt="MEDLOG">
     </div>
     <nav>
-      <a href="Post-sign-in.html">HOME</a>
-      <a href="Post-sign-in.html#About">ABOUT</a>
-      <a href="#">USER GUIDE</a>
-      <a href="zAccount.html">ACCOUNT</a>
+      <a href="Post-sign-in.php">HOME</a>
+      <a href="../index.html#About">ABOUT</a>
+      <a href="../index.html#userManual">USER GUIDE</a>
+      <a href="../account.php?view=profile">ACCOUNT</a>
     </nav>
   </header>
 
   <div class="main-wrapper">
-    <a href="step-3.html" class="back-circle-btn" title="Go Back">&#8592;</a>
+    <!-- Goes back to the Food Instructions screen -->
+    <a href="uadd-instructions.html" class="back-circle-btn" title="Go Back">&#8592;</a>
 
     <div class="right-column">
       <section class="form-box">
         <div class="form-header">
-          <h2>How often do you take it?</h2>
+          <h2>Any other instructions?</h2>
           <div class="progress-bar">
             <div class="progress-fill"></div>
-            <span class="progress-text">60%</span>
+            <span class="progress-text">100 %</span>
           </div>
         </div>
 
-        <div class="choices-card">
-          <div class="choice-row">
-            <button type="button" class="choice-btn selected" onclick="selectChoice(this)">Once a Day</button>
-            <button type="button" class="choice-btn" onclick="selectChoice(this)">Twice a Day</button>
-            <button type="button" class="choice-btn" onclick="selectChoice(this)">Three times a Day</button>
-          </div>
-
-          <div class="choice-row">
-            <button type="button" class="choice-btn" onclick="selectChoice(this)">3+ Times a Day</button>
-            <button type="button" class="choice-btn" onclick="selectChoice(this)">Every X hours</button>
-          </div>
-        </div>
+        <textarea id="otherNotes" class="notes-textarea" placeholder="Type here to note (optional)"></textarea>
       </section>
 
-      <a href="step-5.html" class="next-btn" id="nextBtn">
-        <span>NEXT</span>
+      <!-- Saves the note and returns to Step 6 Optional Choices -->
+      <a href="step-6.html" class="set-btn" onclick="saveNotes()">
+        <span>SET</span>
         <span class="next-arrow">&#8594;</span>
       </a>
     </div>
   </div>
 
   <script>
-    function selectChoice(clickedBtn) {
-      document.querySelectorAll('.choice-btn').forEach(btn => btn.classList.remove('selected'));
-      clickedBtn.classList.add('selected');
-      document.getElementById('nextBtn').href = clickedBtn.textContent.trim() === 'Every X hours'
-        ? 'everyxhours.html' : 'step-5.html';
+    function saveNotes() {
+      const noteText = document.getElementById('otherNotes').value.trim();
+      const draft = JSON.parse(localStorage.getItem('medDraft') || '{}');
+      draft.notes = noteText;
+      localStorage.setItem('medDraft', JSON.stringify(draft));
     }
   </script>
   <script src="../js/Add-Medication.js" defer></script>
