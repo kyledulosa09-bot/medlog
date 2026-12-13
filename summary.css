@@ -1,0 +1,303 @@
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eeeeF2;
+    font-family: Arial, sans-serif;
+
+    overflow-x: hidden;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    width: 100%;
+    height: 110px;
+
+    background-color: #301675;
+    border-radius: 0 0 45px 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 55px;
+
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    background-color: #f3eff7;
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid #a99bc9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo img {
+    height: 44px;
+    width: auto;
+    display: block;
+    transform: scale(1.28);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 30px;
+}
+
+.nav-links a:hover {
+    color: #c7b8e6;
+}
+
+
+/* MAIN SCHEDULE CONTAINER */
+.schedule-container {
+    width: 94%;
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    background-color: #301675;
+
+    padding: 55px 35px 80px;
+
+    position: relative;
+}
+
+
+/* SCHEDULE CONTENT */
+.schedule-content {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* EACH DAY */
+.day-section {
+    width: 100%;
+    margin-bottom: 110px;
+}
+
+
+/* DAY LABEL */
+.day-label {
+    width: 280px;
+    height: 55px;
+
+    border: 3px solid #c2b6d7;
+    border-radius: 40px;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 20px;
+}
+
+
+/* TABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+/* TABLE HEADER */
+thead th {
+    height: 90px;
+
+    background-color: #7438e8;
+    color: white;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    border: 2px solid #301675;
+}
+
+
+/* TABLE BODY */
+tbody td {
+    height: 90px;
+
+    background-color: white;
+
+    border: 2px solid #301675;
+}
+
+
+/* FIRST COLUMN */
+tbody td:first-child {
+    background-color: #c8b7d9;
+}
+
+
+/* DECORATIVE SHAPES */
+.decoration {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+.decoration span {
+    width: 65px;
+    height: 30px;
+
+    background: linear-gradient(
+        110deg,
+        #60458f,
+        #b19ac6
+    );
+
+    clip-path: polygon(
+        0 0,
+        85% 0,
+        100% 50%,
+        85% 100%,
+        0 100%
+    );
+
+    transform: rotate(-45deg);
+}
+
+/* LEFT DECORATION */
+.decoration-left {
+    left: -25px;
+    top: 260px;
+}
+
+/* RIGHT DECORATION */
+.decoration-right {
+    right: -25px;
+    top: 770px;
+}
+
+
+/* SCROLL HINT */
+.scroll-hint {
+    position: fixed;
+
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: white;
+    font-size: 16px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+
+    .navbar {
+        height: auto;
+        min-height: 90px;
+
+        padding: 20px 25px;
+
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 17px;
+    }
+
+    .schedule-container {
+        width: 96%;
+        padding: 40px 20px;
+    }
+
+    .day-label {
+        width: 220px;
+        font-size: 23px;
+    }
+
+    thead th {
+        font-size: 22px;
+    }
+
+    tbody td {
+        height: 75px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .day-label {
+        width: 190px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .day-section {
+        margin-bottom: 75px;
+    }
+}
+
+.report { color: white; }
+.report-controls { display: flex; align-items: end; gap: 10px 16px; flex-wrap: wrap; margin: 18px 0; }
+.report-controls label { display: grid; gap: 4px; }
+.report-controls input, .report-controls select { padding: 8px; border: 1px solid #9384b8; border-radius: 6px; font: inherit; }
+.report-controls button { padding: 8px 16px; border: 0; border-radius: 10px; background: white; color: #301675; font: inherit; cursor: pointer; }
+.report-controls button:disabled { opacity: .65; cursor: default; }
+#counts { margin: 18px 0 26px; }
+.report .day-section { margin-bottom: 28px; }
+.report th, .report td { height: auto; padding: 12px; font-size: 1rem; overflow-wrap: anywhere; }
+.report td { color: #301675; }
+@media (max-width: 600px) { .report table { min-width: 440px; } }
+
+#reportRange { width: fit-content; max-width: 100%; height: auto; padding: 8px 24px; text-align: center; }

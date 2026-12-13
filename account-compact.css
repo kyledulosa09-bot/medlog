@@ -1,0 +1,308 @@
+/* MEDLOG account pages. Kept separate so other pages retain their own buttons and spacing. */
+body.account-page {
+    --ink: #25203b;
+    --muted: #69657a;
+    --accent: #6343bf;
+    --accent-hover: #5032a8;
+    --line: #e6e2ef;
+    --field-height: 2.75rem;
+    --focus: #7554ca;
+    --danger: #ac2946;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(1.25rem, 8vh, 4.5rem);
+    background: #f8f8fc;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: .9375rem;
+    line-height: 1.45;
+}
+.account-page [hidden] { display: none; }
+.account-page .site-header { margin-bottom: clamp(1.25rem, 4vh, 2.5rem); }
+.account-page .site-header-inner {
+    max-width: 68rem;
+    min-height: 3.875rem;
+    flex-wrap: nowrap;
+    gap: .6rem;
+    padding-block: .3rem;
+}
+.account-page .brand-logo { width: 6.875rem; height: 2.5rem; }
+.account-page a { text-decoration: none; font-weight: 600; }
+.account-page a:not(.brand, .compact-action):hover { color: var(--accent-hover); text-decoration: underline; }
+.account-page :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.account-nav a {
+    display: inline-flex;
+    gap: .42rem;
+    align-items: center;
+    min-height: 2.625rem;
+    color: #544c69;
+    font-size: .875rem;
+}
+.line-icon {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The form stays compact even on a wide monitor. */
+.auth-shell, .profile-page {
+    width: min(calc(100% - 2rem), 51rem);
+    margin: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: 0 14px 48px -19px rgb(60 34 106 / 16%), 0 2px 5px rgb(53 38 85 / 3%);
+}
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    padding: .5rem;
+}
+.auth-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 1.5rem 1rem 2.25rem;
+    border-radius: .875rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 75% 10%, #f4efff 0%, transparent 63%),
+                linear-gradient(155deg, #e7ddff, #e6ddfc 53%, #ede7fe);
+}
+.account-art { display: block; width: min(100%, 18.75rem); height: auto; margin: 0 auto 1rem; }
+img.account-art { aspect-ratio: 320 / 236; object-fit: cover; border-radius: .75rem; }
+.auth-aside h2 { font-size: 1.375rem; letter-spacing: -.037em; line-height: 1.25; color: #36245f; }
+.auth-aside p { max-width: 16.5rem; margin-top: .5rem; color: #62567d; font-size: .875rem; line-height: 1.55; }
+.account-card {
+    min-width: 0;
+    align-self: center;
+    padding: 2.25rem clamp(1.625rem, 4vw, 3.125rem);
+}
+.account-card h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
+.account-intro, #profile-form > p { margin-top: .375rem; color: var(--muted); font-size: .9rem; }
+.account-card .error, .account-card [role="status"] {
+    margin-top: 1rem;
+    padding: .625rem .8rem;
+    background: #fff1f4;
+    color: #932641;
+    border-radius: .5rem;
+    font-size: .86rem;
+}
+.account-card [role="status"] { background: #ecf8f1; color: #225f48; }
+
+/* Each field has a visible label. The icon never captures an input click. */
+.auth-form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.auth-form.auth-register { gap: .75rem; margin-top: 1.125rem; }
+.account-card label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .375rem;
+    position: relative;
+    min-width: 0;
+    font-weight: 600;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+.auth-field { min-width: 0; position: relative; }
+.account-card input:not([type="hidden"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    min-height: var(--field-height);
+    padding: .625rem .75rem;
+    background: white;
+    color: var(--ink);
+    font: 400 .9375rem/1.4 "Segoe UI", system-ui, sans-serif;
+    border: 1px solid #cecbdc;
+    border-radius: .5rem;
+    box-shadow: 0 1px 2px #27134805;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.account-card .auth-field input:not([type="hidden"]) { padding-left: 2.5rem; }
+.account-card input::placeholder { color: #757184; font-size: .875rem; opacity: 1; }
+.account-card input:not([type="hidden"]):hover { border-color: #aaa3c0; }
+.account-card input:not([type="hidden"]):focus {
+    outline: 0;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px #7353c91e;
+}
+.account-card input:not([type="hidden"])[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { display: block; margin-top: .3rem; font-size: .8125rem; color: var(--danger); }
+.input-icon {
+    position: absolute;
+    left: .8125rem;
+    bottom: calc((var(--field-height) - 1.125rem) / 2);
+    color: #807991;
+    pointer-events: none;
+}
+.auth-field:focus-within .input-icon { color: var(--accent); }
+.forgot-link { position: absolute; top: .025rem; right: 0; font-size: .8125rem; }
+.account-card .account-switch { margin-top: 1.25rem; color: var(--muted); text-align: center; font-size: .875rem; }
+.account-switch a { display: inline-block; margin-left: .1rem; }
+
+/* medlog-ui.js creates these controls and switches their accessible Show/Hide labels. */
+.password-field { position: relative; }
+.account-card .password-field input:not([type="hidden"]) { padding-right: 2.875rem; }
+.password-field input::-ms-reveal { display: none; }
+.account-card .password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: .125rem;
+    bottom: .125rem;
+    width: 2.5rem;
+    height: calc(var(--field-height) - .25rem);
+    padding: 0;
+    border: 0;
+    border-radius: .4rem;
+    color: #706984;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0;
+}
+.password-toggle::before {
+    content: "";
+    width: 1.2rem;
+    height: 1.2rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.password-field:has(input[type="text"]) .password-toggle::after {
+    content: "";
+    position: absolute;
+    width: 1.34rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+    box-shadow: 0 -1.5px 0 white;
+}
+.account-card .password-toggle:hover { background: #f5f2fc; color: var(--accent); }
+.account-card .password-toggle:focus-visible { outline-offset: -3px; }
+@supports not (mask: url("")) {
+    .account-card .password-toggle { font-size: .75rem; width: 2.8rem; }
+    .password-toggle::before, .password-toggle::after { display: none; }
+}
+
+/* Primary actions and secondary actions share dimensions, with different emphasis. */
+.account-page .compact-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: .625rem 1.25rem;
+    min-height: 2.75rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background: var(--accent);
+    color: white;
+    font: 600 .9375rem/1.35 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .15s, box-shadow .15s, transform .15s;
+}
+.auth-form .compact-action { width: 100%; margin-top: .375rem; }
+.compact-action .line-icon { stroke-width: 2; }
+.account-page .compact-action:hover { background: var(--accent-hover); box-shadow: 0 3px 8px #48239720; }
+.account-page .compact-action:active { transform: translateY(1px); }
+.account-page .compact-action.secondary { background: white; color: var(--accent); border-color: #d5cce9; }
+.account-page .compact-action.secondary:hover { background: #f4f0fc; box-shadow: none; }
+.account-page .compact-action[hidden] { display: none; }
+.recovery-code {
+    display: block;
+    padding: .8rem;
+    margin: 1rem 0;
+    border-radius: .5rem;
+    font-size: .9375rem;
+    color: #422880;
+    background: #f3effc;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.recovery-actions { display: grid; gap: .625rem; }
+
+.profile-page { width: min(calc(100% - 2rem), 61rem); }
+.profile-page .account-card { padding: clamp(1.125rem, 3vw, 2rem); }
+.profile-page #profile-form > label { max-width: 27rem; margin-top: 1.25rem; }
+.profile-fields, .profile-fields fieldset:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+.profile-fields { margin: 1.25rem 0; }
+.profile-fields fieldset {
+    min-width: 0;
+    padding: .875rem 1rem 1rem;
+    margin: 0;
+    background: #faf9fe;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+.profile-fields legend { color: #4a3484; font-size: .9rem; font-weight: 650; padding: 0 .25rem; }
+.profile-fields fieldset:not(:last-child) label + label { margin-top: .875rem; }
+.profile-fields fieldset:last-child { grid-column: 1 / -1; }
+.profile-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+/* On laptops, keep the two short registration fields on one line. */
+.auth-shell:has(.auth-register) { margin-block: auto; }
+@media (min-width: 49.001rem) {
+    .auth-shell:has(.auth-register) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+    .account-card:has(.auth-register) { padding: 1.625rem clamp(1.625rem, 3vw, 2.125rem); }
+    .auth-form.auth-register { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .auth-register > :not(.field-full_name, .field-username) { grid-column: 1 / -1; }
+}
+@media (min-width: 49.001rem) and (max-height: 46rem) {
+    body.account-page:has(.auth-register) { padding-bottom: .875rem; }
+    .account-page:has(.auth-register) .site-header { margin-bottom: .875rem; }
+    .auth-shell .account-card:has(.auth-register) { padding-block: 1rem; }
+    .auth-form.auth-register { margin-top: .875rem; row-gap: .625rem; }
+    .auth-register + .account-switch { margin-top: .875rem; }
+}
+@media (max-width: 49rem) {
+    .auth-shell { display: block; max-width: 27.5rem; padding: 0; }
+    .auth-aside { display: none; }
+    .account-card { padding: clamp(1.25rem, 6vw, 2.25rem); }
+    .account-page .site-header-inner { min-height: 3.5rem; }
+    .account-card input:not([type="hidden"]) { font-size: 1rem; }
+    .profile-fields, .profile-fields fieldset:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+    body.account-page { padding-bottom: 1.25rem; }
+    .auth-shell { margin-block: clamp(.25rem, 5vh, 3rem) auto; border-radius: 1rem; }
+    .account-card h1 { font-size: 1.625rem; }
+    .account-page .brand-logo { width: 6.125rem; }
+    .profile-fields, .profile-fields fieldset:last-child { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 22rem) {
+    .auth-shell, .profile-page { width: calc(100% - 1rem); }
+    .account-card { padding-inline: .9375rem; }
+    .auth-field input::placeholder { font-size: .8125rem; }
+    .profile-actions > *, .profile-actions .compact-action { width: 100%; }
+}
+@media (max-height: 40rem) {
+    body.account-page { padding-bottom: 1rem; }
+    .account-page .site-header { margin-bottom: 1rem; }
+    .auth-shell { margin-block: auto; }
+    .auth-shell .account-card { padding-block: 1.5rem; }
+    .auth-aside { padding-block: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .account-page .compact-action, .account-card input:not([type="hidden"]) { transition: none; }
+    .account-page .compact-action:active { transform: none; }
+}
+@media (forced-colors: active) {
+    .account-card input:not([type="hidden"]):focus { outline: 2px solid Highlight; }
+    .account-card .password-toggle { font-size: .75rem; width: 2.8rem; }
+    .password-toggle::before, .password-toggle::after { display: none; }
+}

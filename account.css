@@ -1,0 +1,80 @@
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    align-items: stretch;
+    max-width: 63rem;
+    margin-block: clamp(1.45rem, 5vw, 4.4rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.auth-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    padding: clamp(1.3rem, 4vw, 2.5rem);
+    background: var(--tint);
+}
+.auth-aside h2 { font: 400 clamp(1.9rem, 3.4vw, 2.8rem)/1.075 var(--display); letter-spacing: -.04em; }
+.auth-aside > p { color: var(--muted); }
+.auth-aside .image-slot { margin-top: auto; min-height: 14rem; }
+.auth-aside .art-plus { width: 33%; left: 34%; top: 14%; }
+
+.account-card { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.account-card h1 { font: 400 clamp(2.1rem, 3.6vw, 3rem)/1.1 var(--display); letter-spacing: -.04em; }
+.account-card > p, .account-card > form > p { margin-block: .75rem; color: var(--muted); }
+.account-card form { margin-top: 1rem; }
+.account-card label { display: grid; gap: .32rem; margin-bottom: .92rem; color: var(--ink); font-size: .91rem; font-weight: 650; }
+.account-card input:not([type=hidden]) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.8rem;
+    padding: .62rem .72rem;
+    border: 1px solid #d9cae4;
+    border-radius: .6rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 1rem/1.35 var(--font);
+}
+.account-card input::placeholder { color: var(--muted); opacity: 1; }
+.auth-shell .account-card button[type="submit"] { width: 100%; margin-top: .3rem; }
+.account-card .error, .account-card p[role="status"] {
+    padding: .65rem .8rem; background: #faedf1; color: #7c2840; border-radius: .6rem;
+}
+.account-card p[role="status"] { background: #eaf4ed; color: #235a3e; }
+.account-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin-top: 1.2rem; font-size: .91rem; }
+.account-links a { font-weight: 650; }
+.password-field { position: relative; }
+.password-field input { padding-right: 4.5rem !important; }
+.password-toggle {
+    position: absolute; right: .35rem; bottom: .25rem; padding: .36rem .65rem; border: 0; border-radius: .38rem;
+    color: var(--accent); background: var(--tint); cursor: pointer; font-size: .86rem; font-weight: 650;
+}
+.recovery-code {
+    display: block; margin-block: 1.2rem; padding: .85rem; background: var(--tint);
+    color: var(--accent-deep); border: 1px solid var(--line); border-radius: .6rem; overflow-wrap: anywhere;
+}
+.recovery-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+.recovery-actions button[hidden] { display: none; }
+
+.profile-page { margin-block: clamp(1.4rem, 4vw, 3.6rem); }
+.profile-page .account-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.profile-page form > label { max-width: 32rem; margin-top: 1.25rem; }
+.profile-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.profile-fields fieldset { min-width: 0; margin: 0; padding: .9rem 1rem 1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--tint); }
+.profile-fields legend { padding: 0 .25rem; color: var(--accent-deep); font-size: .96rem; font-weight: 750; }
+.profile-fields label:last-child { margin-bottom: 0; }
+.profile-fields fieldset:last-child { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.profile-fields fieldset:last-child label { margin: 0; }
+.profile-page .sign-out { padding-top: .9rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 48rem) {
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-aside { display: none; }
+    .profile-fields, .profile-fields fieldset:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 33rem) {
+    .profile-fields, .profile-fields fieldset:last-child { grid-template-columns: 1fr; }
+}

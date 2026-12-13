@@ -1,0 +1,87 @@
+/* Shared MEDLOG styling for the existing medication, stock, and calendar screens. */
+body.medlog-legacy {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+}
+
+.medlog-legacy .site-header {
+    position: static;
+    align-self: stretch;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 400;
+}
+
+.medlog-legacy .site-header .site-nav a {
+    margin: 0;
+    border-radius: .7rem;
+    font: 650 .93rem/1.5 var(--font);
+    text-transform: none;
+}
+
+.medlog-legacy .site-header .site-nav a:not(.button) { padding: .28rem 0; }
+.medlog-legacy .site-header .site-nav .button { padding: .4rem .82rem; }
+.medlog-legacy .site-header .site-nav a:not(.button):hover { background: transparent; }
+
+.medlog-legacy :is(.form-box, .med-card, .white-box, .qr-card, .calendar-wrapper, .step-card, .schedule-content) {
+    border-color: var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+}
+
+.medlog-legacy :is(.choices-card, .dose-card, .health-section, .notes-textarea, .dropzone) {
+    border-color: var(--line);
+    background-color: var(--tint);
+    color: var(--ink);
+}
+
+.medlog-legacy :is(.choice-btn, .option-link-btn) {
+    border-color: #d4c0e3;
+    border-radius: .7rem;
+    background-color: var(--surface);
+    color: var(--accent-deep);
+}
+
+.medlog-legacy .choice-btn:is(.selected, :hover) { background-color: var(--lilac); color: var(--accent-deep); }
+.medlog-legacy :is(.med-input, .notes-textarea) { border-color: #d4c0e3; color: var(--ink); }
+.medlog-legacy :is(.progress-bar, .progress-fill) { border-color: var(--line); }
+.medlog-legacy .progress-fill { background: #aa84c4; }
+.medlog-legacy :is(.save-btn, .next-btn, .set-btn, .upload-btn, .action-btn, .edit-profile-btn, .med-button, .read-more, .medsStockBtn) {
+    border-radius: .75rem;
+    background-color: var(--accent);
+    color: #fff;
+}
+.medlog-legacy :is(.save-btn, .next-btn, .set-btn, .upload-btn, .action-btn, .edit-profile-btn, .med-button, .read-more, .medsStockBtn):hover { background-color: var(--accent-hover); }
+.medlog-legacy :is(.back-circle-btn, .back-btn, .home-back-btn, .homeBtn) { background-color: var(--lilac); color: var(--accent-deep); }
+.medlog-legacy :is(.calendar, .box-header-pill, .time, .day-label, .schedule) { background-color: var(--accent-deep); }
+.medlog-legacy :is(.action-btn, .med-card, .calendar-wrapper) { max-width: 100%; }
+.medlog-legacy .section-title { color: var(--accent-deep); }
+.medlog-legacy .calendar-wrapper { overflow-x: auto; }
+.medlog-legacy .site-header .nav-toggle[hidden] { display: none; }
+
+@media (max-width: 45rem) {
+    .medlog-legacy .main-wrapper {
+        display: grid; width: calc(100% - 2rem); gap: .85rem;
+        margin: 1.25rem auto; padding: 0;
+    }
+    .medlog-legacy .back-circle-btn { position: static; width: 2.75rem; height: 2.75rem; margin: 0; font-size: 1.2rem; }
+    .medlog-legacy :is(.right-column, .form-box, .choices-card, .dose-card) { width: 100%; min-width: 0; }
+    .medlog-legacy .form-box { height: auto; min-height: 0; padding: 1rem; }
+    .medlog-legacy .form-header { flex-wrap: wrap; gap: .6rem; }
+    .medlog-legacy .form-header h2 { font-size: 1.45rem; line-height: 1.25; }
+    .medlog-legacy .choices-card { display: flex; flex-wrap: wrap; gap: .55rem; padding: .65rem; }
+    .medlog-legacy .choice-row { display: flex; flex-wrap: wrap; gap: .55rem; width: 100%; }
+    .medlog-legacy .choice-btn { width: auto; min-width: 0; padding: .55rem .7rem; font-size: .95rem; }
+    .medlog-legacy .top-row { flex-wrap: wrap; gap: .75rem; }
+    .medlog-legacy .top-row .calendar { min-width: 100%; padding-inline: .5rem; }
+}

@@ -1,0 +1,73 @@
+
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Button design */
+.med-button {
+    background-color: #281466;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 20px 35px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calendar {
+    background-color: #281466;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* Popup */
+.tooltip-box {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 480px;
+    padding: 35px;
+
+    background-color: #321D79;
+    color: white;
+
+    border-radius: 25px;
+    text-align: center;
+
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    line-height: 2;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+
+    z-index: 100;
+}
+
+/* Popup arrow */
+.tooltip-box::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-width: 25px;
+    border-style: solid;
+    border-color: #321D79 transparent transparent transparent;
+}
+
+/* Show popup on hover */
+.tooltip-container:hover .tooltip-box {
+    opacity: 1;
+    visibility: visible;
+}

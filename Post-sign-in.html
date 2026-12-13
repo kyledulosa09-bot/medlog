@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MEDLOG - Home</title>
+  <link href="https://fonts.cdnfonts.com/css/tt-firs-neue-trl" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=calendar_check,checklist,history,medication,notifications_unread,person,prescriptions,person_heart,manage_search" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'TT Firs Neue Trl', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Main page background and layout offset for fixed header + sidebar */
+    body {
+      background-color: #f3eff7;
+      color: #2e0e71;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 115vh;
+      padding-top: 84px;
+      padding-left: 88px;
+      padding-bottom: 40px;
+      transition: padding-left 0.28s ease;
+    }
+
+    /* Shifts main content smoothly when sidebar expands on hover */
+    body:has(.profile-sidebar:hover) {
+      padding-left: 245px;
+    }
+
+    /* TOP NAVIGATION HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 84px;
+      background-color: #2e0e71;
+      color: white;
+      padding: 0 5%;
+      border-bottom-left-radius: 0px;
+      border-bottom-right-radius: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      z-index: 1000;
+    }
+
+    /* MEDLOG Logo Badge */
+    .logo {
+      background-color: #f3eff7;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid #a99bc9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      transform: scale(1.28);
+    }
+
+    /* Nav links (HOME, ABOUT, USER GUIDE, ACCOUNT) */
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 20px;
+      transition: background-color 0.2s;
+    }
+
+    /* Lavender pill highlight on the active nav link */
+    nav a.active {
+      background-color: #a99bc9;
+      color: white;
+    }
+
+    /* COLLAPSIBLE LEFT SIDEBAR */
+    .profile-sidebar {
+      position: fixed;
+      top: 84px;
+      left: 0;
+      width: 88px;
+      height: calc(100vh - 84px);
+      background-color: #2e0e71;
+      color: white;
+      border-bottom-right-radius: 24px;
+      padding: 24px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      overflow: hidden;
+      z-index: 950;
+      transition: width 0.28s ease;
+    }
+
+    .profile-sidebar:hover {
+      width: 245px;
+      align-items: flex-start;
+      padding: 24px 18px;
+    }
+
+    .sidebar-profile {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #a99bc9;
+      transition: width 0.28s ease, height 0.28s ease;
+    }
+
+    .profile-sidebar:hover .sidebar-avatar {
+      width: 76px;
+      height: 76px;
+    }
+
+    .sidebar-nickname {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .profile-sidebar:hover .sidebar-nickname {
+      font-size: 16px;
+    }
+
+    .sidebar-group {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .sidebar-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      filter: brightness(0) invert(82%) sepia(18%) saturate(550%) hue-rotate(215deg);
+      margin-left: 13px;
+      transition: margin-left 0.28s ease;
+    }
+
+    .profile-sidebar:hover .sidebar-icon {
+      margin-left: 0;
+    }
+
+    .sidebar-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .profile-sidebar:hover .sidebar-details {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar-pill {
+      background-color: #1c0847;
+      color: #e6def5;
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d6cceb;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    /* Outer dark purple calendar box */
+    .calendar-card {
+      background-color: #2e0e71;
+      color: white;
+      width: 86%;
+      max-width: 1180px;
+      margin-top: 24px;
+      padding: 16px 36px 14px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Row holding arrows and 7 days */
+    .week-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Left (<) and Right (>) week arrows */
+    .cal-arrow {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 12px;
+    }
+
+    /* Even spacing for Sun-Sat */
+    .days-grid {
+      flex: 1;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    /* Individual day button */
+    .day-pill {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: white;
+      transition: 0.15s;
+    }
+
+    /* Selected day highlight */
+    .day-pill.selected {
+      background-color: #a99bc9;
+      color: white;
+    }
+
+    /* Bottom row inside calendar card holding centered date + right Check Calendar button */
+    .calendar-footer-row {
+      width: 100%;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    /* Date subtitle below days (Today, November 29) */
+    .today-label {
+      grid-column: 2;
+      font-size: 14px;
+      color: #d6cceb;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Check Calendar pill button on bottom-right */
+    .check-cal-btn {
+      grid-column: 3;
+      justify-self: end;
+      background-color: #a99bc9;
+      color: #2e0e71;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .check-cal-btn:hover {
+      background-color: #c2b5de;
+    }
+
+    /* Dose Alert Banner */
+    #doseAlert {
+      width: 86%;
+      max-width: 1180px;
+      margin-top: 14px;
+    }
+
+    .dose-reminder {
+      color: #83470e;
+      background: #fff4df;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    /* Scrollable purple box for medication cards */
+    .schedule-box {
+      background-color: #2e0e71;
+      color: white;
+      width: 86%;
+      max-width: 1180px;
+      height: 360px;
+      margin-top: 22px;
+      padding: 24px 30px;
+      border-radius: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Custom scrollbar for schedule box */
+    .schedule-box::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .schedule-box::-webkit-scrollbar-track {
+      background: #e8e2f2;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    .schedule-box::-webkit-scrollbar-thumb {
+      background: #a99bc9;
+      border-radius: 10px;
+    }
+
+    /* Groups TIME heading with its white card */
+    .time-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* White TIME text above each card */
+    .time-label {
+      color: white;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* White rounded medication card */
+    .med-row {
+      background-color: #f4f1fa;
+      color: #362560;
+      border-radius: 14px;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    /* Left side of card (pill icon + line + text) */
+    .med-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Pill/image placeholder oval */
+    .med-thumb {
+      width: 48px;
+      height: 26px;
+      border-radius: 20px;
+      background-color: #f9f8fc;
+      border: 1px solid #e2dbed;
+      flex-shrink: 0;
+    }
+
+    /* Vertical purple divider line */
+    .med-divider {
+      width: 2px;
+      height: 36px;
+      background-color: #2e0e71;
+    }
+
+    /* Medication name */
+    .med-info h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2e0e71;
+    }
+
+    /* Dosage text */
+    .med-info p {
+      font-size: 13px;
+      color: #4b387a;
+      margin-top: 2px;
+    }
+
+    .dose-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-btn {
+      background: white;
+      color: #362560;
+      border: 1px solid #77688d;
+      border-radius: 10px;
+      padding: 8px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      min-width: 98px;
+    }
+
+    .status-btn[aria-pressed="true"] {
+      color: white;
+    }
+
+    .status-btn.missed {
+      background-color: #6b0000;
+      color: white;
+    }
+
+    .status-btn.taken {
+      background-color: #0e6b00;
+      color: white;
+    }
+
+    .reason-form {
+      flex-basis: 100%;
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    .reason-form input {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #a99bc9;
+      margin-right: 6px;
+    }
+
+    /* Row for Edit My Meds, Edit Meds Stock, Weekly Report */
+    .action-row {
+      width: 86%;
+      max-width: 1180px;
+      margin-top: 22px;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Action button styling */
+    .action-btn {
+      background-color: #2e0e71;
+      color: white;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+      justify-content: center;
+    }
+
+    .action-btn:hover {
+      background-color: #3f1696;
+    }
+
+    .footer-info {
+      margin-top: 26px;
+      text-align: center;
+      color: #2e0e71;
+    }
+
+    .footer-info h5 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .footer-info a {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 14px;
+      color: #2e0e71;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ABOUT SECTION */
+    .About {
+      width: 100%;
+      padding-top: 50px;
+    }
+
+    .aboutIntro {
+      margin: 60px 0px 50px 0px;
+      padding: 0px 50px 0px 50px;
+    }
+
+    .aboutIntroDesc {
+      text-align: center;
+      margin: 14px 60px 0px 60px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .aboutIntro h2 {
+      text-align: center;
+      color: #2e0e71;
+      font-size: 30px;
+    }
+
+    .flex {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .purposeBox {
+      margin: 50px 0px 50px 0px;
+      padding: 0px 50px 0px 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .purpose {
+      background-color: #2e0e71;
+      width: 200px;
+      max-width: 200px;
+      height: auto;
+      color: white;
+      padding: 35px 15px 20px 15px;
+      border-radius: 20px;
+      text-align: center;
+      flex: 1;
+      line-height: 25px;
+    }
+
+    .purpose .material-symbols-outlined {
+      font-size: 55px;
+    }
+
+    .material-symbols-outlined {
+      font-size: 80px;
+    }
+
+    .aboutOffers {
+      margin: 100px 0px 50px 0px;
+      padding: 0px 90px 0px 90px;
+      text-align: justify;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .aboutOffers h3 {
+      color: #2e0e71;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .aboutOffers .createAccBtn {
+      width: auto;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 30px;
+      border: 1px solid #2e0e71;
+      background-color: #2e0e71;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .aboutOffers .createAccBtn:hover {
+      background-color: #200952;
+    }
+
+    .features {
+      margin: 100px 0px 0px 0px;
+      padding: 50px 78px 100px 78px;
+      background-color: #eff5ff;
+      border-radius: 24px;
+      width: 92%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .featureBoxes {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .features h3 {
+      text-align: center;
+      color: #2e0e71;
+      padding: 30px;
+      font-size: 26px;
+    }
+
+    .featureBox {
+      background-color: white;
+      text-align: center;
+      padding: 25px;
+      width: 40%;
+      max-width: 250px;
+      border-radius: 16px;
+    }
+
+    .features .material-symbols-outlined {
+      font-size: 50px;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="medlog-logo.png" alt="MEDLOG">
+    </div>
+    <nav id="topNav">
+      <a href="Post-sign-in.html" class="active" onclick="setActiveNav(this)">HOME</a>
+      <a href="#About" onclick="setActiveNav(this)">ABOUT</a>
+      <a href="#user-guide" onclick="setActiveNav(this)">USER GUIDE</a>
+      <a href="zAccount.html" onclick="setActiveNav(this)">ACCOUNT</a>
+    </nav>
+  </header>
+
+  <aside class="profile-sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar" id="sideAvatar"></div>
+      <span class="sidebar-nickname" id="sideName">nickname</span>
+    </div>
+
+    <!-- Age -->
+    <div class="sidebar-group">
+      <div class="sidebar-icon">👤</div>
+      <div class="sidebar-details">
+        <div class="sidebar-pill" id="sideAge">Age: #</div>
+      </div>
+    </div>
+
+    <!-- Conditions -->
+    <div class="sidebar-group">
+      <div class="sidebar-icon">➕</div>
+      <div class="sidebar-details">
+        <div class="sidebar-title">Conditions</div>
+        <div class="sidebar-pill" id="sideCond1">Condition:</div>
+        <div class="sidebar-pill" id="sideCond2">Condition:</div>
+        <div class="sidebar-pill" id="sideCond3">Condition:</div>
+      </div>
+    </div>
+
+    <!-- Meds -->
+    <div class="sidebar-group">
+      <div class="sidebar-icon">💊</div>
+      <div class="sidebar-details">
+        <div class="sidebar-pill">Meds</div>
+        <div class="sidebar-pill">Meds</div>
+        <div class="sidebar-pill">Meds</div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="calendar-card" id="top">
+    <div class="week-row">
+      <button type="button" class="cal-arrow" data-week="-1" aria-label="Previous week">&#8249;</button>
+      <div class="days-grid" id="daysGrid"></div>
+      <button type="button" class="cal-arrow" data-week="1" aria-label="Next week">&#8250;</button>
+    </div>
+    <div class="calendar-footer-row">
+      <div class="today-label" id="todayLabel">Today, November 29</div>
+      <a href="zcalendar.html" class="check-cal-btn">Check Calendar</a>
+    </div>
+  </section>
+
+  <div id="doseAlert" role="status"></div>
+  <section class="schedule-box" id="scheduleList"></section>
+  <template id="doseCard">
+    <div class="med-row medication-line">
+      <div class="med-info">
+        <h4></h4>
+        <p></p>
+        <small aria-live="polite"></small>
+      </div>
+      <div class="dose-actions">
+        <button class="status-btn dose-status" type="button">Taken</button>
+        <button class="status-btn dose-status" type="button">Missed</button>
+      </div>
+      <form class="reason-form" hidden>
+        <label>Reason for missed dose (optional)<br><input type="text"></label>
+        <button type="submit" class="status-btn dose-status">Save</button>
+      </form>
+    </div>
+  </template>
+
+  <div class="action-row">
+    <a href="MY Meds.html" class="action-btn">Edit My Meds 💊</a>
+    <a href="stock.html" class="action-btn">Edit Meds Stock 📦</a>
+    <a href="summary.html" class="action-btn">Weekly Report 📊</a>
+  </div>
+
+  <div class="footer-info" id="about-footer">
+    <h5>What is MEDLOG?</h5>
+    <a href="#About" onclick="setActiveNav(document.querySelector('#topNav a[href=\'#About\']'))">About &#8964;</a>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <section class="About" id="About">
+    <div class="aboutIntro">
+      <h2>What is MEDLOG?</h2>
+      <p class="aboutIntroDesc">MEDLOG is a web-based 
+      medication management platform designed to 
+      organize, schedule, and monitor daily medication 
+      intake, track remaining medications, and maintain 
+      accurate medication logs in one centralized 
+      dashboard for elderly people, also helping family 
+      members and caregivers.</p>
+    </div>
+    
+    <div class="flex purposeBox">
+      <div class="purpose">
+        <span class="material-symbols-outlined">medication</span>
+        <p>Allows users to add, update, and organize 
+        maintenance medications.</p>
+      </div>
+      
+      <div class="purpose">
+        <span class="material-symbols-outlined">prescriptions</span>
+        <p>To prevent missed medications and accidental 
+        overdoses among seniors by providing a clear 
+        daily checklist with timestamped confirmation 
+        logs.</p>
+      </div>
+    </div>
+    
+    <div class="aboutOffers">
+      <h3>What can MEDLOG offer?</h3>
+      <p>MEDLOG covers features such as medication and schedule management, a daily intake checklist board, timestamped dose confirmation, scheduled reminders with overdue alerts, an automated medication supply counter with refill restock logging, missed dose reason tagging, an exportable medication history log, schedule search and time-of-day filtering, visual medication references, an emergency contact and medical profile, and medication treatment duration tracking with auto-archiving. </p>
+      <a href="MY Meds.html" target="_blank"><button class="createAccBtn">Start tracking your meds</button></a>
+    </div>
+    
+    <div class="features">
+      <h3>Features</h3>
+      
+      <div class="featureBoxes">
+        <div class="flex">
+          <div class="featureBox">
+            <h4>Medication And Schedule Management</h4>
+            <span class="material-symbols-outlined">calendar_check</span>
+            <p>Allows users to add, update, and organize maintenance medications</p>
+          </div>
+        
+          <div class="featureBox">
+            <h4>Daily Intake Checklist Board</h4>
+            <span class="material-symbols-outlined">checklist</span>
+            <p>Displays all scheduled medications 
+            for the day neatly grouped by time.</p>
+          </div>
+        
+          <div class="featureBox">
+            <h4>Scheduled Reminders</h4>
+            <span class="material-symbols-outlined">notifications_unread</span>
+            <p>Sends timely notifications and automated 
+            alerts when a scheduled medication is overdue.</p>
+          </div>
+    
+          <div class="featureBox">
+            <h4>Medication History</h4>
+            <span class="material-symbols-outlined">history</span>
+            <p>Records past taken doses and missed doses that 
+            are organized by date and name of the medication.</p>
+          </div>
+        
+          <div class="featureBox">
+            <h4>Emergency Contact and Medical Profile</h4>
+            <span class="material-symbols-outlined">person</span>
+            <p>Displays essential patient details.</p>
+          </div>
+        
+          <div class="featureBox">
+            <h4>Refill Restock Logging</h4>
+            <span class="material-symbols-outlined">medication</span>
+            <p>Allows caregivers to quickly add newly purchased 
+            medication quantities to the existing inventory count</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function setActiveNav(clickedLink) {
+      if (!clickedLink) return;
+      document.querySelectorAll('#topNav a').forEach(link => link.classList.remove('active'));
+      clickedLink.classList.add('active');
+    }
+  </script>
+  <script src="../js/dose-data.js"></script>
+  <script src="../js/checklist.js"></script>
+  <script src="../js/profile.js"></script>
+
+</body>
+</html>

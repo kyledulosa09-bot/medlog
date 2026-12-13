@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MEDLOG helps patients and caregivers organize medication and patient information.">
+    <title>MEDLOG | Medication organizer</title>
+    <link rel="stylesheet" href="css/medlog.css">
+    <script src="js/medlog-ui.js" defer></script>
+</head>
+<body class="site-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="site-container site-header-inner">
+            <a class="brand" href="index.html">
+                <!-- LOGO: Update assets/medlog-logo.jpg to replace the wordmark. -->
+                <span class="brand-logo"><img src="assets/medlog-logo.jpg" width="1920" height="1080" alt="MEDLOG home"></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
+            <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="#About">About</a>
+                <a href="#userManual">How to use</a>
+                <a href="account.php">Sign in</a>
+                <a class="button button-small" href="account.php?view=register">Create an account</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="site-container hero">
+            <div class="hero-content">
+                <p class="audience-label">For patients and caregivers</p>
+                <h1>Keep track of <em>your medication.</em></h1>
+                <p>Organize patient details, medication lists, and schedules in one place so you can find what you need during everyday care.</p>
+                <div class="hero-actions">
+                    <a class="button" href="account.php?view=register">Get started <span aria-hidden="true">&rarr;</span></a>
+                    <a class="button button-outline" href="#userManual">See how it works</a>
+                </div>
+            </div>
+
+            <!-- REPLACE_IMAGE: Hero photo. Replace the .placeholder-art div with
+                 <img class="slot-image" src="assets/hero-photo.jpg" alt="Describe the image">.
+                 Remove the placeholder caption once the photo is in place. -->
+            <figure class="image-slot image-slot-hero">
+                <div class="placeholder-art" aria-hidden="true">
+                    <span class="art-orbit"></span>
+                    <span class="art-pill art-pill-main"></span>
+                    <span class="art-pill art-pill-small"></span>
+                    <span class="art-spark"></span>
+                </div>
+                <figcaption class="placeholder-caption">Hero image placeholder</figcaption>
+            </figure>
+        </section>
+
+        <section id="About" class="site-container page-section">
+            <div class="section-heading">
+                <h2>What you can organize</h2>
+                <p>Keep the details that matter to a patient or caregiver easy to find.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon icon-medicine" aria-hidden="true"></span>
+                    <h3>Medication list</h3>
+                    <p>See medication names and dose details in My Meds.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon icon-person" aria-hidden="true"></span>
+                    <h3>Patient profile</h3>
+                    <p>Keep doctor information, allergies, and emergency contacts together.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon icon-calendar" aria-hidden="true"></span>
+                    <h3>Schedule and stock</h3>
+                    <p>Open the calendar, weekly overview, and medication stock screens from your dashboard.</p>
+                </article>
+            </div>
+
+            <div class="about-panel">
+                <!-- REPLACE_IMAGE: Caregiver or healthcare photo. Replace .placeholder-art with
+                     <img class="slot-image" src="assets/caregiver-photo.jpg" alt="Describe the image">,
+                     then remove the placeholder caption. -->
+                <figure class="image-slot image-slot-about">
+                    <div class="placeholder-art" aria-hidden="true">
+                        <span class="art-orbit"></span>
+                        <span class="art-plus"></span>
+                    </div>
+                    <figcaption class="placeholder-caption">Caregiver photo placeholder</figcaption>
+                </figure>
+                <div class="about-copy">
+                    <h2>Keep care information together.</h2>
+                    <p>Use a patient profile to bring personal information, health conditions, and support contacts into one place.</p>
+                    <a class="text-link" href="account.php?view=register">Set up a profile <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="userManual" class="site-container page-section">
+            <div class="section-heading">
+                <h2>How to get started</h2>
+            </div>
+            <ol class="guide-list">
+                <li><h3>Create an account</h3><p>After signing up, keep the recovery code somewhere private.</p></li>
+                <li><h3>Set up your profile</h3><p>Add the patient details and contacts you want to have handy.</p></li>
+                <li><h3>Open your dashboard</h3><p>Find My Meds, the calendar, and the profile from one screen.</p></li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-container footer-inner">
+            <a class="footer-name" href="index.html">MEDLOG</a>
+            <a href="account.php?view=find">Recover your account</a>
+        </div>
+    </footer>
+</body>
+</html>

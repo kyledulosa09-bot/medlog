@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>MEDLOG - Account</title>
+  <link href="https://fonts.cdnfonts.com/css/tt-firs-neue-trl" rel="stylesheet">
+  <script src="../js/medlog-ui.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'TT Firs Neue Trl', sans-serif;
+    }
+
+    body {
+      background-color: #f3eff7;
+      color: #2e0e71;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 84px;
+      padding-bottom: 40px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 84px;
+      background-color: #2e0e71;
+      color: white;
+      padding: 0 5%;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      z-index: 1000;
+    }
+
+    .logo {
+      background-color: #f3eff7;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid #a99bc9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      transform: scale(1.28);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 20px;
+    }
+
+    nav a.active {
+      background-color: #a99bc9;
+      color: white;
+    }
+
+    .account-layout {
+      width: 86%;
+      max-width: 1180px;
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .profile-sidebar {
+      background-color: #2e0e71;
+      color: white;
+      border-radius: 24px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background-color: #a99bc9;
+      color: #2e0e71;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .profile-sidebar h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .profile-meta {
+      font-size: 14px;
+      color: #d6cceb;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .edit-profile-btn {
+      width: 100%;
+      background-color: #a99bc9;
+      color: #2e0e71;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .edit-profile-btn:hover {
+      background-color: #bfb3da;
+    }
+
+    .qr-card {
+      background-color: #f4f1fa;
+      padding: 14px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2e0e71;
+      letter-spacing: 0.4px;
+    }
+
+    .medical-main {
+      background-color: #2e0e71;
+      border-radius: 24px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .white-box {
+      background-color: #f4f1fa;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .box-header-pill {
+      background-color: #a99bc9;
+      color: #2e0e71;
+      margin: 10px 10px 0;
+      padding: 9px 18px;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .top-alert-box {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+    }
+
+    .top-alert-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-alert-col:first-child {
+      border-right: 2px solid #dfd7ed;
+    }
+
+    .box-body {
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .blood-center {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blood-value {
+      font-size: 46px;
+      font-weight: 800;
+      color: #2e0e71;
+      line-height: 1;
+    }
+
+    .allergy-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .allergy-pill {
+      background-color: #2e0e71;
+      color: white;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      flex: 1;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #6b5899;
+      text-transform: uppercase;
+    }
+
+    .detail-item p {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2e0e71;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 900px) {
+      .account-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .top-alert-box {
+        grid-template-columns: 1fr;
+      }
+
+      .top-alert-col:first-child {
+        border-right: none;
+        border-bottom: 2px solid #dfd7ed;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="medlog-logo.png" alt="MEDLOG">
+    </div>
+    <nav>
+      <a href="Post-sign-in.html">HOME</a>
+      <a href="Post-sign-in.html#about-footer">ABOUT</a>
+      <a href="#">USER GUIDE</a>
+      <a href="zAccount.html" class="active">ACCOUNT</a>
+    </nav>
+  </header>
+
+  <main class="account-layout">
+
+    <aside class="profile-sidebar">
+      <div class="avatar-circle" id="avatar">N</div>
+      <h2 id="name">Welcome, Name</h2>
+      <div class="profile-meta">
+        <span id="ageDob">?? years old &bull; DOB: ??</span>
+      </div>
+
+      <a href="create_acc.html" class="edit-profile-btn">Edit Profile</a>
+
+      <div class="qr-card">
+        <img id="qr-code" width="115" height="115" alt="Emergency QR Code" style="border-radius: 8px;">
+        <span>SCAN FOR EMERGENCY INFO</span>
+      </div>
+    </aside>
+
+    <section class="medical-main">
+
+      <div class="white-box top-alert-box">
+        <div class="top-alert-col">
+          <div class="box-header-pill">BLOOD TYPE</div>
+          <div class="box-body blood-center">
+            <div class="blood-value" id="blood-type">??</div>
+          </div>
+        </div>
+        <div class="top-alert-col">
+          <div class="box-header-pill">ALLERGIES</div>
+          <div class="box-body">
+            <div class="allergy-pills" id="Allergy">
+              <span class="allergy-pill">None listed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="white-box">
+          <div class="box-header-pill">HEALTH &amp; DOCTOR INFO</div>
+          <div class="box-body">
+            <div class="detail-item">
+              <div class="sub-label">Health Conditions</div>
+              <p id="conditions">None listed</p>
+            </div>
+            <div class="detail-item">
+              <div class="sub-label">Primary Doctor</div>
+              <p id="doctor">Dr. Name &bull; Clinic / Hospital</p>
+            </div>
+            <div class="detail-item">
+              <div class="sub-label">Doctor Contact</div>
+              <p id="doctor-contact">0900-000-0000</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-box">
+          <div class="box-header-pill">EMERGENCY CONTACT</div>
+          <div class="box-body">
+            <div class="detail-item">
+              <div class="sub-label">Primary Contact</div>
+              <p id="primary">Name - Relationship</p>
+            </div>
+            <div class="detail-item">
+              <div class="sub-label">Phone</div>
+              <p id="phone">0900-000-0000</p>
+            </div>
+            <div class="detail-item">
+              <div class="sub-label">Secondary Contact</div>
+              <p id="secondary">Name &bull; 0900-000-0000</p>
+            </div>
+          </div>
+        </div>
+      </div>  
+
+    </section>
+
+  </main>
+
+  <script src="../js/profile.js"></script>
+</body>
+</html>

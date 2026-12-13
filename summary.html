@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MEDLOG - Medication Schedule</title>
+
+    <link rel="stylesheet" href="../css/summary.css">
+    <link rel="stylesheet" href="../css/medlog.css">
+    <link rel="stylesheet" href="../css/legacy-theme.css">
+    <script src="../js/medlog-ui.js" defer></script>
+</head>
+
+<body class="site-page medlog-legacy">
+
+    <!-- NAVIGATION BAR -->
+    <header class="site-header">
+        <div class="site-container site-header-inner">
+            <a class="brand" href="Post-sign-in.php">
+                <!-- LOGO: Update assets/medlog-logo.jpg to replace the wordmark. -->
+                <span class="brand-logo"><img src="../assets/medlog-logo.jpg" width="1920" height="1080" alt="MEDLOG dashboard"></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
+            <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="Post-sign-in.php">Dashboard</a>
+                <a href="My%20Meds.html">My Meds</a>
+                <a href="zcalendar.html">Calendar</a>
+                <a href="../account.php?view=profile" class="button button-small button-outline">Patient profile</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- DECORATIONS -->
+    <div class="decoration decoration-left">
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="decoration decoration-right">
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- MEDICATION HISTORY REPORT -->
+    <main class="schedule-container">
+      <div class="schedule-content report">
+        <h1>Medication history</h1>
+        <div class="report-controls">
+          <label>Period <select id="period"><option>Weekly</option><option>Monthly</option></select></label>
+          <label>Week or month containing <input type="date" id="reportDate" required></label>
+          <label>Medication <select id="medicine"><option value="">All medications</option></select></label>
+          <button id="download" disabled>Download XLSX</button>
+        </div>
+        <p id="counts" role="status"></p>
+        <section class="day-section"><h2 class="day-label" id="reportRange"></h2>
+          <div class="table-wrapper"><table aria-labelledby="reportRange"><thead><tr><th>Date</th><th>Medication</th><th>Time</th><th>Status</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <a href="zcalendar.html" style="color:inherit">Calendar</a>
+      </div>
+    </main>
+
+    <script src="../js/dose-data.js"></script>
+    <script src="../js/exceljs.js"></script>
+    <script src="../js/history.js"></script>
+</body>
+</html>

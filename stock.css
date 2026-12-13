@@ -1,0 +1,329 @@
+body {
+    background-color: #edecee;
+    padding: 0px;
+    margin: 0px;
+}
+
+* {
+    font-family: 'TT Firs Neue Trl', sans-serif;
+    box-sizing: border-box;
+}
+
+main {
+    margin-top: 120px;
+}
+
+.navbar {
+    background-color: #2e0e71;
+    color: white;
+    position: fixed;
+    width: 100%;
+    height: auto;
+    top: 0;
+    padding: 10px 20px 10px 20px;
+    border-radius: 0px 0px 15px 15px;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .container li {
+    color: white;
+    list-style-type: none;
+    font-size: 15px;
+    padding: 15px 20px 15px 20px;
+    border-radius: 20px;
+    transition: transform 0.3s ease, background-color 0.2s ease;
+}
+
+.navbar .container li:hover {
+    background-color: #1c0847;
+    cursor: pointer;
+}
+
+.navbar .container a {
+    text-decoration-line: none;
+}
+
+.navbar .logo {
+    font-size: 20px;
+}
+
+.navbar .logo:hover {
+    cursor: pointer;
+}
+
+main {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.upperMain .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.upperMain .indicatorBar {
+    display: grid;
+    justify-items: end;
+    flex-grow: 1;
+    max-width: 70%;
+    background-color: #2e0e71;
+    padding: 15px;
+    border-radius: 20px;
+}
+
+.upperMain .segment {
+    border-radius: 20px;
+    padding: 5px 10px 5px 10px;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    grid-area: 1 / 1;
+    color: #080215;
+}
+
+.upperMain .part1 {
+    padding-right: 75%;
+    text-align: center;
+    background-color: rgb(216, 53, 53);
+}
+
+.upperMain .part2 {
+    padding-right: 40%;
+    text-align: center;
+    background-color: rgb(234, 234, 68);
+}
+
+.upperMain .part3 {
+    text-align: center;
+    background-color: rgb(38, 172, 38);
+}
+
+.upperMain .homeBtn {
+    width: 140px;
+    height: auto;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: #2e0e71;
+    border-style: none;
+    border-radius: 10px;
+    color: white;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.upperMain .homeBtn:hover {
+    cursor: pointer;
+    background-color: #1c0847;
+}
+
+.upperMain .homeBtn:active {
+    transform: scale(0.80);
+}
+
+.medsStock {
+    background-color: #2e0e71;
+    border-radius: 30px;
+    min-width: 60%;
+    max-width: 75%;
+    margin: 0 auto;
+    margin-top: 30px;
+    text-align: center;
+    color: white;
+    padding: 2px 20px 20px 20px;
+    overflow: auto;
+}
+
+.medicationContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.meds {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    background-color: #edecee;
+    color: #2e0e71;
+    width: 180px;
+    min-width: 40%;
+    height: auto;
+    border-radius: 20px;
+    padding: 5px 15px;
+}
+
+.meds .material-symbols-outlined {
+    font-size: 40px;
+}
+
+.medInfo {
+    text-align: center;
+    line-height: 1px;
+}
+
+.med3 {
+    padding-right: 50px;
+}
+
+.med3 button {
+    background-color: #2e0e71;
+    color: white;
+    text-align: center;
+    width: 50%;
+    padding: 5px 1px;
+    border-style: none;
+    border-radius: 15px;
+    font-size: 15px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.med3 button:hover {
+    cursor: pointer;
+    background-color: #1c0847;
+}
+
+.status {
+    background-color: yellow;
+    padding: 15px;
+    border-radius: 20px;
+    width: auto;
+}
+
+dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #d9cae8;
+    padding: 15px;
+    border-radius: 20px;
+    border-style: none;
+    width: 75%;
+    height: 50%;
+    max-width: 700px;
+    min-width: 500px;
+    text-align: center;
+}
+
+dialog .instruction {
+    color: #16063a;
+}
+
+dialog h3 {
+    color: #f3eff7;
+    display: inline;
+    margin-right: 20px;
+}
+
+dialog select {
+    font-size: 15px;
+}
+
+#popupStock .innerContent {
+    background-color: #2e0e71;
+    height: 90%;
+    text-align: left;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.dropdown {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.innerContent p {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    color: #f3eff7;
+}
+
+.innerContent .amount {
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+.innerContent .refillBtn {
+    padding: 10px 20px 10px 20px;
+    border: 1px solid white;
+    background-color: #2e0e71;
+    color: white;
+    border-radius: 15px;
+    font-size: 15px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.refillBtn:hover {
+    cursor: pointer;
+    background-color: white;
+    color: #2e0e71;
+}
+
+.refillBtn:active {
+    background-color: #b8b2be;
+    transform: scale(0.80);
+}
+
+.innerContent #closeBtn {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    margin-bottom: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 15px;
+    background-color: transparent;
+    color: #f3eff7;
+    border: 2px solid white;
+    border-radius: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#closeBtn:hover {
+    cursor: pointer;
+    background-color: white;
+    color: #2e0e71;
+}
+
+.medsStockBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #2e0e71;
+    color: white;
+    text-align: center;
+    letter-spacing: 1px;
+    width: 50%;
+    max-width: 350px;
+    margin: 20px auto;
+    font-size: 20px;
+    padding: 20px;
+    border-style: none;
+    border-radius: 20px;
+}
+
+.medsStockBtn:hover {
+    cursor: pointer;
+    background-color: #1c0847;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.medsStockBtn .material-symbols-outlined {
+    font-size: 50px;
+}

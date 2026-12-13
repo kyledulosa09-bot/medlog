@@ -1,0 +1,60 @@
+.dashboard { padding-block: clamp(1.6rem, 4vw, 3.25rem) 3.5rem; }
+.dashboard :is([hidden], [data-medications][hidden], [data-week-controls][hidden]) { display: none; }
+.dashboard-intro {
+    display: flex; align-items: end; justify-content: space-between; gap: 1.1rem;
+    padding: clamp(1.4rem, 4vw, 2.35rem); border: 1px solid var(--line);
+    border-radius: var(--radius); background: linear-gradient(110deg, #f5eef9, #eee2f5);
+}
+.dashboard-date { color: var(--accent); font-size: .87rem; font-weight: 700; }
+.dashboard-intro h1 { font: 400 clamp(2.35rem, 5vw, 4rem)/1.05 var(--display); letter-spacing: -.035em; }
+.dashboard-intro p:last-child { margin-top: .6rem; color: var(--muted); overflow-wrap: anywhere; }
+.dashboard-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(15.8rem, .42fr);
+    align-items: start; gap: 1rem; margin-top: 1rem;
+}
+.dashboard-stack { display: grid; gap: 1rem; min-width: 0; }
+.panel { min-width: 0; padding: clamp(1.03rem, 3vw, 1.55rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.panel-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .4rem .75rem; }
+.panel h2 { font-size: clamp(1.12rem, 2.5vw, 1.43rem); line-height: 1.35; }
+.panel-heading p, .dashboard-profile p { margin-top: .35rem; color: var(--muted); }
+.dashboard-profile { background: var(--tint); }
+.dashboard-profile .text-link { display: inline-block; margin-top: .85rem; }
+.dash-shortcuts ul, .dashboard-medications { list-style: none; padding: 0; margin: .7rem 0 0; }
+.dash-shortcuts li + li { border-top: 1px solid var(--line); }
+.dash-shortcuts a { display: flex; align-items: center; justify-content: space-between; padding-block: .65rem; text-decoration: none; font-weight: 650; }
+.dash-shortcuts a:hover { text-decoration: underline; }
+
+.week-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .45rem; margin-top: .95rem; }
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.week-day, .icon-button {
+    min-width: 0; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface);
+    color: var(--accent-deep); cursor: pointer;
+}
+.icon-button { min-width: 2.35rem; min-height: 2.4rem; }
+.week-day { display: grid; align-content: center; justify-items: center; padding: .34rem 0; min-height: 3.25rem; line-height: 1.25; }
+.week-day span:first-child { font-size: .74rem; }
+.week-day span:last-child { font-weight: 700; }
+.week-day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.week-day:not([aria-pressed="true"]):hover, .icon-button:hover { background: var(--tint); }
+
+.dashboard-empty { display: grid; justify-items: start; gap: .3rem; margin-top: .95rem; padding: 1.15rem; border: 1px dashed #d6c2e2; border-radius: .83rem; background: var(--page); }
+.dashboard-empty .feature-icon { margin-bottom: .25rem; }
+.dashboard-medications { display: grid; gap: .55rem; }
+.medication-line { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem; border: 1px solid var(--line); border-radius: .72rem; }
+.medication-line p { color: var(--muted); }
+.medication-line strong { overflow-wrap: anywhere; }
+.dose-status { min-width: 5.3rem; border: 1px solid var(--line); border-radius: .48rem; padding: .35rem .6rem; color: var(--accent-deep); background: var(--tint); cursor: pointer; }
+.dose-status[data-state="taken"] { color: #21583f; background: #e8f4ed; }
+.dose-status[data-state="missed"] { color: #822941; background: #faedf1; }
+
+@media (max-width: 48rem) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 32rem) {
+    .dashboard-intro { align-items: start; flex-direction: column; }
+    .week-controls { gap: .24rem; }
+    .week-days { gap: .12rem; }
+    .week-day { border-radius: .38rem; }
+    .week-day span:first-child { font-size: .64rem; }
+    .icon-button { min-width: 1.6rem; min-height: 2.25rem; padding: 0; }
+}

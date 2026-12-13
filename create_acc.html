@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDLOG - Patient Profile</title>
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+    <main class="profile-container">
+
+        <!-- PROFILE HEADER -->
+        <header class="profile-header">
+
+            <div class="profile-picture" id="profile-pic">
+                <span>+</span>
+            </div>
+
+            <div class="profile-name">
+                <label for="full-name">FULL NAME</label>
+    <input type="text" id="full-name" placeholder="Enter your name">
+            </div>
+
+            <label for="upload-photo" class="upload-button">
+                UPLOAD PHOTO
+            </label>
+
+            <input type="file" id="upload-photo" accept="image/*" hidden>
+
+        </header>
+
+
+        <!-- TOP INFORMATION SECTIONS -->
+        <div class="information-grid">
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="information-card">
+
+                <h2 class="section-title">PERSONAL INFORMATION</h2>
+
+                <div class="form-group">
+                    <label for="age">AGE</label>
+                    <input type="number" id="age" placeholder="Enter age">
+                </div>
+
+                <div class="form-group">
+                    <label for="birthday">BIRTHDAY</label>
+                    <input type="text" id="birthday" placeholder="MM / DD / YYYY">
+                </div>
+
+                <div class="form-group">
+                    <label for="blood-type">BLOOD TYPE</label>
+                    <input type="text" id="blood-type" placeholder="e.g. O+, A-">
+                </div>
+
+            </section>
+
+
+            <!-- DOCTOR INFORMATION -->
+            <section class="information-card">
+
+                <h2 class="section-title">DOCTOR INFORMATION</h2>
+
+                <div class="form-group">
+                    <label for="doctor">PRIMARY DOCTOR</label>
+                    <input type="text" id="doctor" placeholder="Dr. Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="clinic">CLINIC / HOSPITAL</label>
+                    <input type="text" id="clinic" placeholder="Facility name">
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor-contact">DOCTOR CONTACT</label>
+                    <input type="tel" id="doctor-contact" placeholder="0917-000-0000">
+                </div>
+
+            </section>
+
+
+            <!-- EMERGENCY CONTACT -->
+            <section class="information-card">
+
+                <h2 class="section-title">EMERGENCY CONTACT</h2>
+
+                <div class="form-group">
+                    <label for="primary-contact">PRIMARY CONTACT</label>
+                    <input type="text" id="primary-contact"
+                           placeholder="Name (Relationship)">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">PHONE</label>
+                    <input type="tel" id="phone"
+                           placeholder="0918-000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label for="secondary-contact">SECONDARY CONTACT</label>
+                    <input type="text" id="secondary-contact"
+                           placeholder="Name - Phone">
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- HEALTH CONDITIONS AND ALLERGIES -->
+        <section class="health-section">
+
+            <h2 class="section-title">
+                HEALTH CONDITIONS & ALLERGIES (OPTIONAL)
+            </h2>
+
+            <div class="health-grid">
+
+                <div class="form-group">
+                    <label for="allergy1">ALLERGY 1</label>
+                    <input type="text" id="allergy1" placeholder="Enter allergy">
+                </div>
+
+                <div class="form-group">
+                    <label for="allergy2">ALLERGY 2</label>
+                    <input type="text" id="allergy2" placeholder="Enter allergy">
+                </div>
+
+                <div class="form-group">
+                    <label for="allergy3">ALLERGY 3</label>
+                    <input type="text" id="allergy3" placeholder="Enter allergy">
+                </div>
+
+                <div class="form-group">
+                    <label for="condition1">CONDITION 1</label>
+                    <input type="text" id="condition1" placeholder="Enter condition">
+                </div>
+
+                <div class="form-group">
+                    <label for="condition2">CONDITION 2</label>
+                    <input type="text" id="condition2" placeholder="Enter condition">
+                </div>
+
+                <div class="form-group">
+                    <label for="condition3">CONDITION 3</label>
+                    <input type="text" id="condition3" placeholder="Enter condition">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTONS -->
+        <div class="button-container">
+
+            <button type="button" class="cancel-button" onclick="window.location.href='zAccount.html'">
+                Cancel
+            </button>
+
+            <button type="button" class="save-button" onclick="saveProfile()">
+                SAVE PROFILE
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="../js/profile.js"></script>
+
+</body>
+</html>

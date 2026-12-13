@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MEDLOG - Medication Calendar</title>
+  <link href="https://fonts.cdnfonts.com/css/tt-firs-neue-trl" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'TT Firs Neue Trl', sans-serif;
+    }
+
+    body {
+      background-color: #f3eff7;
+      color: #2e0e71;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      width: 100%;
+      background-color: #2e0e71;
+      color: white;
+      padding: 18px 5%;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 20px;
+    }
+
+    nav a.active {
+      background-color: #a99bc9;
+      color: white;
+    }
+
+    .top-bar {
+      width: 90%;
+      max-width: 1240px;
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .back-btn {
+      background-color: #a99bc9;
+      color: white;
+      text-decoration: none;
+      padding: 8px 24px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      background-color: #9384b8;
+    }
+
+    .calendar-wrapper {
+      width: 90%;
+      max-width: 1240px;
+      margin-top: 16px;
+      background-color: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(46, 14, 113, 0.08);
+    }
+
+    .cal-toolbar {
+      background-color: #2e0e71;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .today-btn {
+      background-color: transparent;
+      color: white;
+      border: 1.5px solid #a99bc9;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .today-btn:hover {
+      background-color: #a99bc9;
+      color: #2e0e71;
+    }
+
+    .nav-arrow {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 50%;
+    }
+
+    .nav-arrow:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .month-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.taken { background-color: #22a03b; }
+    .dot.missed { background-color: #b81d1d; }
+    .dot.upcoming { background-color: #a99bc9; }
+
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .weekday-cell {
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1f0a4d;
+      letter-spacing: 0.5px;
+    }
+
+    .weekday-cell:nth-child(odd) {
+      background-color: #9e87ba;
+    }
+
+    .weekday-cell:nth-child(even) {
+      background-color: #c5b6d8;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .day-cell {
+      min-height: 128px;
+      border-right: 1px solid #ece6f5;
+      border-bottom: 1px solid #ece6f5;
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background-color: #ffffff;
+    }
+
+    .day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .day-cell.other-month {
+      background-color: #fbf9fd;
+      color: #7c6ba1;
+    }
+
+    .day-number-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .day-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2e0e71;
+      padding: 2px 9px;
+      border-radius: 14px;
+    }
+
+    .day-cell.today .day-num {
+      background-color: #2e0e71;
+      color: white;
+    }
+
+    .med-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.25;
+      background-color: #f4f1fa;
+      border-left: 3.5px solid #2e0e71;
+    }
+
+    .med-chip.taken {
+      background-color: #eef8f0;
+      border-left-color: #167a29;
+    }
+
+    .med-chip.missed {
+      background-color: #fdf0f0;
+      border-left-color: #8f0e0e;
+    }
+
+    .med-chip-left {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .med-time {
+      font-weight: 700;
+      color: #2e0e71;
+      font-size: 10.5px;
+    }
+
+    .med-name {
+      color: #3a246b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+
+    .med-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .med-chip.taken .med-badge {
+      color: #167a29;
+    }
+
+    .med-chip.missed .med-badge {
+      color: #8f0e0e;
+    }
+
+    .med-chip.upcoming .med-badge {
+      color: #6c579c;
+    }
+
+    @media (max-width: 900px) {
+      .top-bar,
+      .calendar-wrapper {
+        width: 96%;
+      }
+      .day-cell {
+        min-height: 95px;
+        padding: 5px;
+      }
+      .med-badge {
+        display: none;
+      }
+    }
+  .day-cell { min-width: 0; }
+    .day-cell .med-chip { display: block; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+
+  <header>
+   <div class="logo">
+    <div class="logo-bars">
+      <span></span>
+      <span></span>
+    </div>
+    <span>MEDLOG</span>
+  </div>
+    <nav>
+      <a href="Post-sign-in.html">HOME</a>
+      <a href="Post-sign-in.html#about-footer">ABOUT</a>
+      <a href="#">USER GUIDE</a>
+      <a href="account.html">ACCOUNT</a>
+    </nav>
+  </header>
+
+  <div class="top-bar">
+    <a href="Post-sign-in.html" class="back-btn">&#8249; Back</a>
+  </div>
+
+  <section class="calendar-wrapper">
+    <div class="cal-toolbar">
+      <div class="toolbar-left">
+        <button type="button" class="today-btn">Today</button>
+        <button type="button" class="nav-arrow">&#8249;</button>
+        <button type="button" class="nav-arrow">&#8250;</button>
+        <span class="month-title">NOVEMBER 2026</span>
+      </div>
+
+      <a href="summary.html">View report</a>
+      <div class="legend">
+        <div class="legend-item"><span class="dot taken"></span> Taken</div>
+        <div class="legend-item"><span class="dot missed"></span> Missed</div>
+        <div class="legend-item"><span class="dot upcoming"></span> Scheduled</div>
+      </div>
+    </div>
+
+    <div class="weekdays-row">
+      <div class="weekday-cell">SUN</div>
+      <div class="weekday-cell">MON</div>
+      <div class="weekday-cell">TUE</div>
+      <div class="weekday-cell">WED</div>
+      <div class="weekday-cell">THU</div>
+      <div class="weekday-cell">FRI</div>
+      <div class="weekday-cell">SAT</div>
+    </div>
+
+    <div class="days-grid"></div>
+  </section>
+
+<script src="../js/dose-data.js"></script>
+<script src="../js/history.js"></script>
+</body>
+</html>
